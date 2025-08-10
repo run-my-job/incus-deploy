@@ -1,9 +1,5 @@
 name: Tests
-on:
-  push:
-    branches:
-      - main
-  pull_request:
+on: push
 
 permissions:
   contents: read
@@ -21,13 +17,7 @@ jobs:
           - ubuntu/20.04
           - ubuntu/22.04
           - ubuntu/24.04
-    runs-on:
-      - self-hosted
-      - cpu-12
-      - mem-32G
-      - disk-100G
-      - arch-amd64
-      - image-ubuntu-24.04
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
